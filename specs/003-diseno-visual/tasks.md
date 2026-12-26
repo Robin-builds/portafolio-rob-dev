@@ -82,16 +82,16 @@
 
 **Prueba independiente**: recorrer con teclado y revisar con el desenfoque desactivado.
 
-- [ ] T019 [US3] Agregar a `tests/e2e/diseno-visual.spec.ts` (deben fallar):
+- [X] T019 [US3] Agregar a `tests/e2e/diseno-visual.spec.ts` (deben fallar):
   - `003-RF-006 …`: cada `[data-card]` y el `header` tienen `backdrop-filter` distinto de `none`, fondo con alfa menor que 1 y borde de 1 px.
   - `003-RF-008 …`: a 360 y 1280 px, los elementos del documento (incluidos `::before` y `::after`) con `backdrop-filter` distinto de `none` son como máximo 6.
   - `003-CA-005 003-RF-007 sin desenfoque …`: con `page.route('**/*.css')`, reemplazar `backdrop-filter` por `x-backdrop-filter` en la respuesta; comprobar que al menos una hoja se reescribió y que tarjetas y `header` tienen fondo opaco.
   - `003-CA-005 003-RF-007 menos transparencia …`: con `page.context().newCDPSession(page)`, `Emulation.setEmulatedMedia` `{ features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }] }`; fondo opaco y `backdrop-filter: none`.
   - `003-RF-010 …`: recorrer con `Tab` todos los enlaces y exigir `outline-style: solid`, `outline-width` ≥ 3 px y color `tokens.colores.foco`.
   - `003-RF-014 …`: a 360 px, `seriousViolations(page)` es `[]` y no hay scroll horizontal, con el desenfoque activo.
-- [ ] T020 [US3] En `components/SiteHeader.tsx`, poner `data-glass="encabezado"` en `<header>`. En `app/globals.css`: por defecto el encabezado usa `--color-solida`; dentro de `@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))`, `[data-card]` usa `--color-superficie` y el encabezado `--color-encabezado`, ambos con `-webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px)` (valor literal: Safari antiguo no admite `var()` ahí). Después, en `@media (prefers-reduced-transparency: reduce)`, volver a `--color-solida` y `backdrop-filter: none` (con y sin prefijo). Quitar el fondo del encabezado de `components/SiteHeader.module.css`.
-- [ ] T021 [US3] En `app/globals.css`, agregar `:focus-visible { outline: 3px solid var(--color-foco); outline-offset: 2px }` y quitar la regla `.cta:focus-visible` de `components/ContactCta.module.css`. Verificar que ningún módulo usa `outline: none`.
-- [ ] T022 [US3] `npm run build` y revisar en `.next/static/**/*.css` que sobreviven `backdrop-filter` y `-webkit-backdrop-filter`; si falta el prefijo, anotarlo en `specs/003-diseno-visual/research.md` (D-6) como limitación de Safari menor a 18 (ve sólido). Correr `npm run test:e2e` en verde.
+- [X] T020 [US3] En `components/SiteHeader.tsx`, poner `data-glass="encabezado"` en `<header>`. En `app/globals.css`: por defecto el encabezado usa `--color-solida`; dentro de `@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))`, `[data-card]` usa `--color-superficie` y el encabezado `--color-encabezado`, ambos con `-webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px)` (valor literal: Safari antiguo no admite `var()` ahí). Después, en `@media (prefers-reduced-transparency: reduce)`, volver a `--color-solida` y `backdrop-filter: none` (con y sin prefijo). Quitar el fondo del encabezado de `components/SiteHeader.module.css`.
+- [X] T021 [US3] En `app/globals.css`, agregar `:focus-visible { outline: 3px solid var(--color-foco); outline-offset: 2px }` y quitar la regla `.cta:focus-visible` de `components/ContactCta.module.css`. Verificar que ningún módulo usa `outline: none`.
+- [X] T022 [US3] `npm run build` y revisar en `.next/static/**/*.css` que sobreviven `backdrop-filter` y `-webkit-backdrop-filter`; si falta el prefijo, anotarlo en `specs/003-diseno-visual/research.md` (D-6) como limitación de Safari menor a 18 (ve sólido). Correr `npm run test:e2e` en verde.
 
 ---
 

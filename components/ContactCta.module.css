@@ -12,8 +12,3 @@
   text-align: center;
   text-decoration: none;
 }
-
-.cta:focus-visible {
-  outline: 3px solid var(--color-foco);
-  outline-offset: 2px;
-}

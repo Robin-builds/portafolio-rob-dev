@@ -68,6 +68,41 @@ section[id] {
   background: var(--color-solida);
 }
 
+[data-glass] {
+  background: var(--color-solida);
+}
+
+/* El cristal solo existe donde hay desenfoque; el valor literal es por Safari antiguo. */
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  [data-card],
+  [data-glass] {
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+
+  [data-card] {
+    background: var(--color-superficie);
+  }
+
+  [data-glass] {
+    background: var(--color-encabezado);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  [data-card],
+  [data-glass] {
+    background: var(--color-solida);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
 [data-card] > h2:first-child {
   margin-top: 0;
 }

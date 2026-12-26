@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { tokens } from '../../lib/tokens.ts';
-import { hasHorizontalScroll } from '../gates/page-quality.ts';
+import { hasHorizontalScroll, seriousViolations } from '../gates/page-quality.ts';
 import { linkTargets, visibleText } from '../gates/visible-text.ts';
 
 const fixture = (name: string) => readFileSync(`tests/fixtures/${name}`, 'utf8').replace(/\r\n/g, '\n').trimEnd();
@@ -84,4 +84,85 @@ test('003-CA-004 003-RF-005 bajo 768 px hay una sola columna en orden', async ({
     expect(tops).toEqual([...tops].sort((a, b) => a - b));
     expect(await hasHorizontalScroll(page)).toBe(false);
   }
+});
+
+const surfaces = (page: Page) =>
+  page.locator('[data-card], header').evaluateAll((elements) =>
+    elements.map((element) => {
+      const style = getComputedStyle(element);
+      // Alfa del color calculado: rgb(...) es opaco; rgba(r, g, b, a) no.
+      const alpha = style.backgroundColor.startsWith('rgba') ? Number(style.backgroundColor.split(',')[3].replace(')', '')) : 1;
+      return { alpha, blur: style.backdropFilter, border: style.borderBottomWidth };
+    }),
+  );
+const expectSolid = async (page: Page) => {
+  const found = await surfaces(page);
+  expect(found).toHaveLength(6);
+  for (const { alpha } of found) expect(alpha).toBe(1);
+  return found;
+};
+
+test('003-RF-006 tarjetas y encabezado son de cristal', async ({ page }) => {
+  await page.goto('/');
+  const found = await surfaces(page);
+  expect(found).toHaveLength(6);
+  for (const { alpha, blur, border } of found) {
+    expect(blur).not.toBe('none');
+    expect(alpha).toBeLessThan(1);
+    expect(border).toBe('1px');
+  }
+});
+
+test('003-RF-008 hay como máximo 6 superficies con desenfoque', async ({ page }) => {
+  for (const width of [360, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/');
+    const blurred = await page.evaluate(
+      () =>
+        [...document.querySelectorAll('*')]
+          .flatMap((element) => ['', '::before', '::after'].map((pseudo) => getComputedStyle(element, pseudo)))
+          .filter((style) => style.backdropFilter && style.backdropFilter !== 'none').length,
+    );
+    expect(blurred).toBeLessThanOrEqual(6);
+  }
+});
+
+test('003-CA-005 003-RF-007 sin desenfoque las superficies son sólidas', async ({ page }) => {
+  let rewritten = 0;
+  await page.route('**/*.css', async (route) => {
+    const response = await route.fetch();
+    const css = await response.text();
+    if (css.includes('backdrop-filter')) rewritten += 1;
+    await route.fulfill({ response, body: css.replaceAll('backdrop-filter', 'x-backdrop-filter') });
+  });
+  await page.goto('/');
+  expect(rewritten).toBeGreaterThan(0);
+  await expectSolid(page);
+});
+
+test('003-CA-005 003-RF-007 con menos transparencia las superficies son sólidas', async ({ page }) => {
+  const session = await page.context().newCDPSession(page);
+  await session.send('Emulation.setEmulatedMedia', {
+    features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }],
+  });
+  await page.goto('/');
+  for (const { blur } of await expectSolid(page)) expect(blur).toBe('none');
+});
+
+test('003-RF-010 cada enlace muestra un foco visible', async ({ page }) => {
+  await page.goto('/');
+  const total = await page.locator('a').count();
+  for (let i = 0; i < total; i += 1) {
+    await page.keyboard.press('Tab');
+    const focused = page.locator('a:focus');
+    await expect(focused).toHaveCSS('outline-style', 'solid');
+    await expect(focused).toHaveCSS('outline-color', rgb(tokens.colores.foco));
+    expect(await focused.evaluate((el) => parseFloat(getComputedStyle(el).outlineWidth))).toBeGreaterThanOrEqual(3);
+  }
+});
+
+test('003-RF-014 con los efectos activos no hay violaciones de axe ni scroll horizontal', async ({ page }) => {
+  await page.goto('/');
+  expect(await seriousViolations(page)).toEqual([]);
+  expect(await hasHorizontalScroll(page)).toBe(false);
 });

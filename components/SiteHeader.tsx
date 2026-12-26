@@ -11,7 +11,7 @@ const SECTIONS = [
 
 export function SiteHeader() {
   return (
-    <header className={styles.header}>
+    <header className={styles.header} data-glass="encabezado">
       <div className={styles.bar}>
         <span className={styles.brand}>{site.brand}</span>
         <ContactCta placement="encabezado" />
