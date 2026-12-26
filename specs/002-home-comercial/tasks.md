@@ -86,9 +86,9 @@ Cada título de `test(...)` empieza con su ID (`002-RF-004 ...`), escrito litera
 
 **Objetivo**: título, descripción e imagen. **Prueba independiente**: inspeccionar los metadatos.
 
-- [ ] T029 [US5] En `tests/e2e/home-comercial.spec.ts`: `002-RF-013` `title`, meta `description`, `og:title`, `og:description` y `og:image` no vacíos; pedir la ruta y consulta de `og:image` contra `baseURL` y exigir 200 e `image/png`
-- [ ] T030 [P] [US5] Crear `app/opengraph-image.tsx` con `ImageResponse` de 1200×630, `alt`, `size` y `contentType`, con la marca y `titular` de `data/home.ts`
-- [ ] T031 [US5] En `app/layout.tsx` agregar `metadata.openGraph` (`title`, `description`, `locale: 'es_CL'`, `type: 'website'`)
+- [X] T029 [US5] En `tests/e2e/home-comercial.spec.ts`: `002-RF-013` `title`, meta `description`, `og:title`, `og:description` y `og:image` no vacíos; pedir la ruta y consulta de `og:image` contra `baseURL` y exigir 200 e `image/png`
+- [X] T030 [P] [US5] Crear `app/opengraph-image.tsx` con `ImageResponse` de 1200×630, `alt`, `size` y `contentType`, con la marca y `titular` de `data/home.ts`
+- [X] T031 [US5] En `app/layout.tsx` agregar `metadata.openGraph` (`title`, `description`, `locale: 'es_CL'`, `type: 'website'`)
 
 ## Fase 8: Cierre y puertas transversales
 

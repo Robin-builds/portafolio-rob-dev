@@ -80,3 +80,15 @@ test('002-RF-010 GitHub y LinkedIn abren en pestaña nueva', async ({ page }) =>
     await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
   }
 });
+
+test('002-RF-013 la home define título, descripción y vista previa con imagen', async ({ page, request }) => {
+  await page.goto('/');
+  expect((await page.title()).trim()).not.toBe('');
+  for (const selector of ['name="description"', 'property="og:title"', 'property="og:description"']) {
+    await expect(page.locator(`meta[${selector}]`)).toHaveAttribute('content', /\S/);
+  }
+  const image = new URL((await page.locator('meta[property="og:image"]').getAttribute('content'))!);
+  const response = await request.get(`${image.pathname}${image.search}`);
+  expect(response.status()).toBe(200);
+  expect(response.headers()['content-type']).toContain('image/png');
+});

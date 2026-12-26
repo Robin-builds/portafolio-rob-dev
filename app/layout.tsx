@@ -8,6 +8,12 @@ import './globals.css';
 export const metadata: Metadata = {
   title: site.brand,
   description: home.descripcion,
+  openGraph: {
+    title: `${site.brand}: ${home.titular}`,
+    description: home.descripcion,
+    locale: 'es_CL',
+    type: 'website',
+  },
 };
 
 export const viewport: Viewport = { width: 'device-width', initialScale: 1 };
