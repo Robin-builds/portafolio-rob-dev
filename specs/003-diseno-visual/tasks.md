@@ -101,10 +101,10 @@
 
 **Prueba independiente**: cargar con y sin "reducir movimiento".
 
-- [ ] T023 [US4] Agregar a `tests/e2e/diseno-visual.spec.ts` (deben fallar):
+- [X] T023 [US4] Agregar a `tests/e2e/diseno-visual.spec.ts` (deben fallar):
   - `003-RF-011 …`: sin preferencia, cada `[data-card]` salvo `#oferta` tiene animación de entrada, y en todo el documento la mayor `transition-duration` y la mayor suma `animation-delay` + `animation-duration` son ≤ 0,3 s y mayores que 0.
   - `003-CA-007 003-RF-012 …`: con `page.emulateMedia({ reducedMotion: 'reduce' })` antes de cargar, `document.getAnimations().length` es 0 y ningún `[data-card]` tiene `animation-name` distinto de `none`.
-- [ ] T024 [US4] En `app/globals.css`, dentro de `@media (prefers-reduced-motion: no-preference)`: transición de `var(--duracion)` en `border-color` de `[data-card]` (hover y `:focus-within` usan `--color-acento`), en `color` y `outline-color` de enlaces, y `@keyframes entrada { from { translate: 0 12px } }` aplicado a `[data-card]:not([id='oferta'])`. Sin `opacity`: retrasaría el LCP.
+- [X] T024 [US4] En `app/globals.css`, dentro de `@media (prefers-reduced-motion: no-preference)`: transición de `var(--duracion)` en `border-color` de `[data-card]` (hover y `:focus-within` usan `--color-acento`), en `color` y `outline-color` de enlaces, y `@keyframes entrada { from { translate: 0 12px } }` aplicado a `[data-card]:not([id='oferta'])`. Sin `opacity`: retrasaría el LCP.
 
 ---
 

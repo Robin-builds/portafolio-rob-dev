@@ -166,3 +166,33 @@ test('003-RF-014 con los efectos activos no hay violaciones de axe ni scroll hor
   expect(await seriousViolations(page)).toEqual([]);
   expect(await hasHorizontalScroll(page)).toBe(false);
 });
+
+test('003-RF-011 transiciones y entradas duran 300 ms o menos', async ({ page }) => {
+  await page.goto('/');
+  const { entering, transition, animation } = await page.evaluate(() => {
+    const seconds = (value: string) => value.split(',').map(parseFloat);
+    const styles = [...document.querySelectorAll('*')].map((element) => getComputedStyle(element));
+    return {
+      entering: [...document.querySelectorAll('[data-card]:not(#oferta)')].map((el) => getComputedStyle(el).animationName),
+      transition: Math.max(...styles.flatMap((s) => seconds(s.transitionDuration))),
+      animation: Math.max(
+        ...styles.flatMap((s) => seconds(s.animationDuration).map((d, i) => d + (seconds(s.animationDelay)[i] ?? 0))),
+      ),
+    };
+  });
+  expect(entering).toHaveLength(4);
+  expect(entering).not.toContain('none');
+  for (const longest of [transition, animation]) {
+    expect(longest).toBeGreaterThan(0);
+    expect(longest).toBeLessThanOrEqual(0.3);
+  }
+});
+
+test('003-CA-007 003-RF-012 con movimiento reducido no hay animaciones de entrada', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+  for (const card of await page.locator('[data-card]').all()) {
+    await expect(card).toHaveCSS('animation-name', 'none');
+  }
+});

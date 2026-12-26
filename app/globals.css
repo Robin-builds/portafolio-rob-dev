@@ -129,3 +129,31 @@ section[id] {
     padding: var(--espacio-5);
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-card] {
+    transition: border-color var(--duracion);
+  }
+
+  [data-card]:hover,
+  [data-card]:focus-within {
+    border-color: var(--color-acento);
+  }
+
+  /* La oferta no entra animada y nada usa opacidad: retrasaría el LCP. */
+  [data-card]:not([id='oferta']) {
+    animation: entrada var(--duracion) ease-out;
+  }
+
+  a {
+    transition:
+      color var(--duracion),
+      outline-color var(--duracion);
+  }
+
+  @keyframes entrada {
+    from {
+      translate: 0 12px;
+    }
+  }
+}
