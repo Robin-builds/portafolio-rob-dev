@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { home } from '../../data/home.ts';
 import { jargon } from '../../data/jargon.ts';
+import { site } from '../../lib/site.ts';
 import { jargonFound } from '../gates/jargon.ts';
 
 test('002-RF-001 a 360x640 se ven titular, para quién y contacto sin hacer scroll', async ({ page }) => {
@@ -28,4 +29,19 @@ test('002-RF-002 la sección de servicios muestra cada servicio y su problema', 
 test('002-RF-003 la home no usa jerga técnica', async ({ page }) => {
   await page.goto('/');
   expect(await jargonFound(page, jargon)).toEqual([]);
+});
+
+test('002-RF-004 hay contacto arriba y al cierre, y el de arriba acompaña al hacer scroll', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('header').getByTestId('contact-cta')).toBeVisible();
+  await expect(page.locator('main > :last-child#contacto').getByTestId('contact-cta-cierre')).toBeVisible();
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await expect(page.getByTestId('contact-cta')).toBeInViewport();
+});
+
+test('002-RF-005 ambos contactos abren WhatsApp con el destino configurado', async ({ page }) => {
+  await page.goto('/');
+  for (const id of ['contact-cta', 'contact-cta-cierre']) {
+    await expect(page.getByTestId(id)).toHaveAttribute('href', site.contactHref);
+  }
 });

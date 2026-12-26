@@ -1,0 +1,36 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 0.5rem 1rem 0;
+  border-bottom: 1px solid #d5ddd9;
+  background: #ffffff;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+.brand {
+  font-weight: 700;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+.nav a {
+  padding-block: 0.625rem;
+  color: #0b5d43;
+  font-size: 0.9rem;
+}

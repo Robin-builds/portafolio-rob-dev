@@ -53,10 +53,10 @@ Cada título de `test(...)` empieza con su ID (`002-RF-004 ...`), escrito litera
 
 **Objetivo**: CTA en el encabezado y en el cierre. **Prueba independiente**: tocar ambos.
 
-- [ ] T017 [US2] En `tests/e2e/home-comercial.spec.ts`: `002-RF-004` hay un `contact-cta` dentro de `header` y un `contact-cta-cierre` en `#contacto`, al final de `main`; el del encabezado sigue visible tras ir al final de la página; `002-RF-005` ambos tienen `href` = `site.contactHref`
-- [ ] T018 [US2] Modificar `components/ContactCta.tsx` para aceptar `placement: 'encabezado' | 'cierre'` (`data-testid` `contact-cta` o `contact-cta-cierre`) y quitar `position: fixed` en `components/ContactCta.module.css`; contraste AA y alto táctil >= 44 px
-- [ ] T019 [US2] Crear `components/SiteHeader.tsx` y `components/SiteHeader.module.css`: `header` `position: sticky; top: 0`, con la marca, el CTA y `<nav aria-label="Secciones">` con enlaces a `/#servicios`, `/#proyecto`, `/#quien-soy`; sin scroll horizontal a 360 px. Cada enlace se agrega cuando existe su sección (`/#servicios` ahora)
-- [ ] T020 [US2] En `app/layout.tsx` usar `<SiteHeader />` antes de `children` y quitar el CTA suelto; en `app/page.tsx` agregar la sección `id="contacto"` con `<ContactCta placement="cierre" />`. No modificar `tests/gates/cta.ts`
+- [X] T017 [US2] En `tests/e2e/home-comercial.spec.ts`: `002-RF-004` hay un `contact-cta` dentro de `header` y un `contact-cta-cierre` en `#contacto`, al final de `main`; el del encabezado sigue visible tras ir al final de la página; `002-RF-005` ambos tienen `href` = `site.contactHref`
+- [X] T018 [US2] Modificar `components/ContactCta.tsx` para aceptar `placement: 'encabezado' | 'cierre'` (`data-testid` `contact-cta` o `contact-cta-cierre`) y quitar `position: fixed` en `components/ContactCta.module.css`; contraste AA y alto táctil >= 44 px
+- [X] T019 [US2] Crear `components/SiteHeader.tsx` y `components/SiteHeader.module.css`: `header` `position: sticky; top: 0`, con la marca, el CTA y `<nav aria-label="Secciones">` con enlaces a `/#servicios`, `/#proyecto`, `/#quien-soy`; sin scroll horizontal a 360 px. Cada enlace se agrega cuando existe su sección (`/#servicios` ahora)
+- [X] T020 [US2] En `app/layout.tsx` usar `<SiteHeader />` antes de `children` y quitar el CTA suelto; en `app/page.tsx` agregar la sección `id="contacto"` con `<ContactCta placement="cierre" />`. No modificar `tests/gates/cta.ts`
 
 **Punto de control**: `npm run test:e2e` y las puertas `FR-004` en verde, incluida la 404.
 
