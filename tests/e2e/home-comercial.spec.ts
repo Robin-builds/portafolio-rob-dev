@@ -3,7 +3,9 @@ import { home } from '../../data/home.ts';
 import { jargon } from '../../data/jargon.ts';
 import { projects } from '../../data/projects.ts';
 import { site } from '../../lib/site.ts';
+import { unsourcedFigures } from '../gates/figures.ts';
 import { jargonFound } from '../gates/jargon.ts';
+import { brokenInternalLinks } from '../gates/links.ts';
 
 test('002-RF-001 a 360x640 se ven titular, para quién y contacto sin hacer scroll', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 640 });
@@ -91,4 +93,14 @@ test('002-RF-013 la home define título, descripción y vista previa con imagen'
   const response = await request.get(`${image.pathname}${image.search}`);
   expect(response.status()).toBe(200);
   expect(response.headers()['content-type']).toContain('image/png');
+});
+
+test('002-RF-011 los enlaces internos llevan a algún lado y la navegación tiene nombre', async ({ page, request }) => {
+  await page.goto('/');
+  expect(await brokenInternalLinks(page, request)).toEqual([]);
+});
+
+test('002-RF-008 la home no muestra cifras sin fuente', async ({ page }) => {
+  await page.goto('/');
+  expect(await unsourcedFigures(page)).toEqual([]);
 });

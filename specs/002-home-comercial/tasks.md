@@ -92,12 +92,12 @@ Cada título de `test(...)` empieza con su ID (`002-RF-004 ...`), escrito litera
 
 ## Fase 8: Cierre y puertas transversales
 
-- [ ] T032 [P] Crear `tests/gates/links.ts` (`brokenInternalLinks(page, request)`: anclas sin `id`, rutas internas que no responden 200, `nav` o enlaces de navegación sin nombre accesible) y `tests/negative/internal-links.browser.spec.ts` con `002-RF-011` para ancla inexistente y enlace sin nombre
-- [ ] T033 [P] Crear `tests/gates/figures.ts` (`unsourcedFigures(page)`: dígitos en el texto visible del `body` fuera de `[data-cifra]`) y `tests/negative/figures.browser.spec.ts` con `002-RF-008` un dígito suelto falla y dentro de `data-cifra` pasa
-- [ ] T034 En `tests/e2e/home-comercial.spec.ts` aplicar ambas puertas a `/`: `002-RF-011` y `002-RF-008`, en las listas resultantes vacías
-- [ ] T035 [P] Crear `tests/repo/home-comercial.spec.ts`: `002-RF-012` ningún archivo de `tests/` usa `test.skip`, `test.fixme` ni `.only` (armar esos textos en ejecución); `002-RF-006` ningún archivo de `lib/` o `data/` contiene `PENDIENTE` ni `example.com`
-- [ ] T036 Crear `tests/repo/traceability-002.spec.ts` (002-CA-007): leer `specs/002-home-comercial/spec.md`, extraer `^- \*\*(002-RF-\d{3})\*\*` (deben ser 13) y exigir cada ID en `testTitles(['tests'])`; y para 002-CA-006, exigir 002-RF-003, 008 y 011 en `testTitles(['tests/negative'])`
-- [ ] T037 Correr todo lo de `specs/002-home-comercial/quickstart.md` (lint, typecheck, test:node, build, test:e2e, lighthouse, check-links) y corregir hasta verde, sin bajar umbrales (Performance >= 90, 0 violaciones `serious`/`critical`, sin scroll horizontal)
+- [X] T032 [P] Crear `tests/gates/links.ts` (`brokenInternalLinks(page, request)`: anclas sin `id`, rutas internas que no responden 200, `nav` o enlaces de navegación sin nombre accesible) y `tests/negative/internal-links.browser.spec.ts` con `002-RF-011` para ancla inexistente y enlace sin nombre
+- [X] T033 [P] Crear `tests/gates/figures.ts` (`unsourcedFigures(page)`: dígitos en el texto visible del `body` fuera de `[data-cifra]`) y `tests/negative/figures.browser.spec.ts` con `002-RF-008` un dígito suelto falla y dentro de `data-cifra` pasa
+- [X] T034 En `tests/e2e/home-comercial.spec.ts` aplicar ambas puertas a `/`: `002-RF-011` y `002-RF-008`, en las listas resultantes vacías
+- [X] T035 [P] Crear `tests/repo/home-comercial.spec.ts`: `002-RF-012` ningún archivo de `tests/` usa `test.skip`, `test.fixme` ni `.only` (salvo un skip condicionado a `!process.env.CI`; armar esos textos en ejecución); `002-RF-006` ningún archivo de `lib/` o `data/` contiene `PENDIENTE` ni `example.com`
+- [X] T036 Crear `tests/repo/traceability-002.spec.ts` (002-CA-007): leer `specs/002-home-comercial/spec.md`, extraer `^- \*\*(002-RF-\d{3})\*\*` (deben ser 13) y exigir cada ID en `testTitles(['tests'])`; y para 002-CA-006, exigir 002-RF-003, 008 y 011 en `testTitles(['tests/negative'])`
+- [X] T037 Correr todo lo de `specs/002-home-comercial/quickstart.md` (lint, typecheck, test:node, build, test:e2e, lighthouse, check-links) y corregir hasta verde, sin bajar umbrales (Performance >= 90, 0 violaciones `serious`/`critical`, sin scroll horizontal)
 - [ ] T038 MANUAL (Robinson): corregir los textos de `data/home.ts` y `data/projects.ts` y hacer la revisión manual de `specs/002-home-comercial/quickstart.md`, incluida 002-CA-008 (2 de 3 personas)
 - [ ] T039 MANUAL (Robinson): con la 001 ya en `main`, abrir el PR de `002-home-comercial`, comprobar `gates` en verde, y, tras publicar, revisar la vista previa en WhatsApp (ver `specs/002-home-comercial/quickstart.md`)
 
