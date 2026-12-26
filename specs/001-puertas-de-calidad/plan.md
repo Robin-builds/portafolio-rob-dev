@@ -25,6 +25,8 @@ Lighthouse CI, gitleaks 8.30.1 (binario en CI, no es dependencia npm).
 
 **Tipo de proyecto**: sitio web único, sin backend.
 
+**Repositorio**: <https://github.com/Robin-builds/portafolio-rob-dev> (público).
+
 **Rendimiento**: Lighthouse móvil Performance >= 90 (mediana de 3 ejecuciones).
 
 **Restricciones**: repo público; sin secretos ni datos personales.
@@ -76,17 +78,19 @@ specs/001-puertas-de-calidad/
 ```text
 app/            layout.tsx, page.tsx, not-found.tsx, sitemap.ts
 components/     ContactCta.tsx
-lib/            site.ts, projects.ts
+lib/            site.ts, projects.ts, routes.json
 data/           projects.ts
 scripts/        check-spec.ts, preview-url.ts
 tests/
 ├── gates/      comprobaciones reutilizables
 ├── negative/   casos violadores, uno o más por puerta
-├── e2e/        sitio real y smoke de vista previa
+├── e2e/        sitio real
+├── smoke/      vista previa de Vercel
 ├── repo/       cobertura de casos negativos y trazabilidad
 └── fixtures/
 .github/workflows/ci.yml
-eslint.config.mjs, lighthouserc.cjs, playwright.config.ts, tsconfig.json
+eslint.config.mjs, lighthouserc.cjs, playwright.config.ts, playwright.node.config.ts, playwright.smoke.config.ts,
+tsconfig.json, next-env.d.ts
 ```
 
 **Decisión**: una sola aplicación en la raíz, sin `src/` ni monorepo.
