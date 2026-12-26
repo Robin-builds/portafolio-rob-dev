@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from 'next';
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { SiteHeader } from '../components/SiteHeader.tsx';
 import { home } from '../data/home.ts';
 import { site } from '../lib/site.ts';
+import { cssVariables } from '../lib/tokens.ts';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -20,7 +21,7 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="es-CL">
+    <html lang="es-CL" style={cssVariables as CSSProperties}>
       <body>
         <SiteHeader />
         {children}
