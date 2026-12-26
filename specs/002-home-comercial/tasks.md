@@ -77,8 +77,8 @@ Cada título de `test(...)` empieza con su ID (`002-RF-004 ...`), escrito litera
 
 **Objetivo**: persona identificada y sus perfiles. **Prueba independiente**: leer el bloque y abrirlos.
 
-- [ ] T027 [US4] En `tests/e2e/home-comercial.spec.ts`: `002-RF-009` `#quien-soy` tiene <= 120 palabras de texto propio y no está vacío; `002-RF-010` GitHub y LinkedIn apuntan a `site.profiles` con `target="_blank"` y `rel="noopener noreferrer"`
-- [ ] T028 [US4] Crear `components/About.tsx` y `components/About.module.css`: sección `id="quien-soy"` con texto, cifras (cada una dentro de `data-cifra`) y enlaces a `site.profiles`. Usarlo en `app/page.tsx` y agregar `/#quien-soy` en `components/SiteHeader.tsx`.
+- [X] T027 [US4] En `tests/e2e/home-comercial.spec.ts`: `002-RF-009` `#quien-soy` tiene <= 120 palabras de texto propio y no está vacío; `002-RF-010` GitHub y LinkedIn apuntan a `site.profiles` con `target="_blank"` y `rel="noopener noreferrer"`
+- [X] T028 [US4] Crear `components/About.tsx` y `components/About.module.css`: sección `id="quien-soy"` con texto, cifras (cada una dentro de `data-cifra`) y enlaces a `site.profiles`. Usarlo en `app/page.tsx` y agregar `/#quien-soy` en `components/SiteHeader.tsx`.
 
 **Punto de control**: el bloque se ve a 360 px sin scroll horizontal.
 

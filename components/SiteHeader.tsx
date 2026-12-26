@@ -6,6 +6,7 @@ import styles from './SiteHeader.module.css';
 const SECTIONS = [
   { anchor: 'servicios', label: 'Servicios' },
   { anchor: 'proyecto', label: 'Proyecto' },
+  { anchor: 'quien-soy', label: 'Quién soy' },
 ];
 
 export function SiteHeader() {

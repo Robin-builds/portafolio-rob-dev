@@ -63,3 +63,20 @@ test('002-RF-006 la home muestra un único proyecto completo con evidencia por p
     await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
   }
 });
+
+test('002-RF-009 el bloque quién soy tiene entre 1 y 120 palabras', async ({ page }) => {
+  await page.goto('/');
+  const words = (await page.locator('#quien-soy p').allInnerTexts()).join(' ').trim().split(/\s+/);
+  expect(words.join('')).not.toBe('');
+  expect(words.length).toBeLessThanOrEqual(120);
+});
+
+test('002-RF-010 GitHub y LinkedIn abren en pestaña nueva', async ({ page }) => {
+  await page.goto('/');
+  for (const [name, url] of [['GitHub', site.profiles.github], ['LinkedIn', site.profiles.linkedin]]) {
+    const link = page.locator('#quien-soy').getByRole('link', { name });
+    await expect(link).toHaveAttribute('href', url);
+    await expect(link).toHaveAttribute('target', '_blank');
+    await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+  }
+});
