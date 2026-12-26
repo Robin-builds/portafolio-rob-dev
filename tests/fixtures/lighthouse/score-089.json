@@ -1,0 +1,7 @@
+{
+  "lighthouseVersion": "12.0.0",
+  "requestedUrl": "http://localhost:3100/",
+  "finalUrl": "http://localhost:3100/",
+  "audits": {},
+  "categories": { "performance": { "id": "performance", "title": "Performance", "score": 0.89, "auditRefs": [] } }
+}

@@ -10,6 +10,10 @@ export default defineConfig([
   ...nextTs,
   globalIgnores(['.next/**', 'next-env.d.ts', 'tests/fixtures/**', 'test-results/**', '.lighthouseci/**']),
   {
+    files: ['**/*.cjs'],
+    rules: { '@typescript-eslint/no-require-imports': 'off' },
+  },
+  {
     files: ['{app,components,data,lib}/**/*.{ts,tsx,js,jsx,mjs}'],
     ignores: ['lib/site.ts'],
     rules: {

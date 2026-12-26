@@ -24,7 +24,7 @@ necesitan una página que verificar.
 ## Fase 2: Base común (bloquea todas las historias)
 
 - [X] T006 Crear `lib/routes.json` con las rutas públicas (`["/"]`), fuente de `app/sitemap.ts` y de Lighthouse
-- [ ] T007 Crear `.github/workflows/ci.yml`: disparador `pull_request` hacia `main` sin filtros de ruta, Node 24, `npm ci`, job `static` (lint y typecheck) y job `gates` con `if: always()` y `needs` de todos los jobs, que falla si alguno no terminó en `success`
+- [X] T007 Crear `.github/workflows/ci.yml`: disparador `pull_request` hacia `main` sin filtros de ruta, Node 24, `npm ci`, job `static` (lint y typecheck) y job `gates` con `if: always()` y `needs` de todos los jobs, que falla si alguno no terminó en `success`
 
 **Punto de control**: `npm run lint` y `npm run typecheck` terminan en 0.
 
@@ -54,7 +54,7 @@ necesitan una página que verificar.
 - [ ] T017 [US2] MANUAL: en Vercel, importar `Robin-builds/portafolio-rob-dev` (preset Next.js), activar "Protection Bypass for Automation" y guardar el valor en GitHub como secreto `VERCEL_AUTOMATION_BYPASS_SECRET`
 - [X] T018 [P] [US2] Crear `scripts/preview-url.ts`: consulta la API de Deployments de GitHub por el SHA de la cabeza del PR (entorno que empiece con `Preview`), espera el estado `success` hasta 10 minutos e imprime la URL; si no aparece, sale con código distinto de 0
 - [X] T019 [US2] Crear `tests/smoke/preview.spec.ts` (`FR-001`, `FR-005`) que use la URL de `PREVIEW_URL`, envíe `x-vercel-protection-bypass` y aplique T008; se ejecuta solo con `npm run test:smoke`
-- [ ] T020 [US2] Agregar a `.github/workflows/ci.yml` los jobs `e2e` (`npx playwright install --with-deps chromium`, build y `test:e2e`) y `preview-smoke` (permiso `deployments: read`, instalar Chromium, T018 y `test:smoke`), e incluirlos en `gates`
+- [X] T020 [US2] Agregar a `.github/workflows/ci.yml` los jobs `e2e` (`npx playwright install --with-deps chromium`, build y `test:e2e`) y `preview-smoke` (permiso `deployments: read`, instalar Chromium, T018 y `test:smoke`), e incluirlos en `gates`
 
 **Punto de control**: el PR muestra una vista previa con el CTA y sus jobs en verde.
 
@@ -77,7 +77,7 @@ necesitan una página que verificar.
 - [X] T026 [P] [US1] Crear `tests/fixtures/projects/` (con su `tsconfig.json`) y `tests/negative/projects.node.spec.ts` (`FR-006`, `FR-007`): `tsc` falla con cada campo obligatorio ausente y con `status` no permitido; `defineProjects` lanza error con cada texto vacío o solo con espacios
 - [X] T027 [US1] Crear `lib/projects.ts` según `data-model.md`: `status` `produccion` | `beta` | `prototipo`; `evidence` `{ kind: 'demo' | 'repo' | 'screenshot', url }`; `problema`, `solucion`, `resultado` obligatorios; `detalleTecnico` opcional; `defineProjects()` rechaza textos obligatorios (incluida `url`) vacíos o solo con espacios
 - [X] T028 [US1] Crear `data/projects.ts` con `defineProjects([])` e importarlo en `app/page.tsx` para que la validación corra en `npm run build`
-- [ ] T029 [US1] Agregar `test:node` al job `static` de `.github/workflows/ci.yml`
+- [X] T029 [US1] Agregar `test:node` al job `static` de `.github/workflows/ci.yml`
 
 ### Bloqueo del merge (FR-014)
 
@@ -94,31 +94,31 @@ o con otro idioma.
 
 ### Spec, accesibilidad, scroll e idioma
 
-- [ ] T031 [P] [US3] Crear `tests/negative/check-spec.node.spec.ts` (`FR-008`): en una carpeta temporal, la rama `999-x` sin spec falla, con `specs/999-x/spec.md` pasa y una rama sin número pasa
-- [ ] T032 [US3] Crear `scripts/check-spec.ts` (rama desde argumento o `GITHUB_HEAD_REF`, patrón `^(\d{3})-`, exige `specs/NNN-*/spec.md`) y agregarlo al job `static`
-- [ ] T033 [P] [US3] Crear `tests/gates/page-quality.ts` con tres comprobaciones: axe sin violaciones `serious`/`critical`, `scrollWidth` no mayor que `clientWidth` y `html[lang]` igual a `es-CL`
-- [ ] T034 [P] [US3] Crear `tests/negative/page-quality.browser.spec.ts` (`FR-009`, `FR-011`, `FR-013`): imagen sin `alt`, elemento de 500 px de ancho y `lang="es"` son rechazados
-- [ ] T035 [US3] Crear `tests/e2e/quality.spec.ts` (`FR-009`, `FR-011`, `FR-013`): aplica T033 a cada ruta del sitemap y a la 404
+- [X] T031 [P] [US3] Crear `tests/negative/check-spec.node.spec.ts` (`FR-008`): en una carpeta temporal, la rama `999-x` sin spec falla, con `specs/999-x/spec.md` pasa y una rama sin número pasa
+- [X] T032 [US3] Crear `scripts/check-spec.ts` (rama desde argumento o `GITHUB_HEAD_REF`, patrón `^(\d{3})-`, exige `specs/NNN-*/spec.md`) y agregarlo al job `static`
+- [X] T033 [P] [US3] Crear `tests/gates/page-quality.ts` con tres comprobaciones: axe sin violaciones `serious`/`critical`, `scrollWidth` no mayor que `clientWidth` y `html[lang]` igual a `es-CL`
+- [X] T034 [P] [US3] Crear `tests/negative/page-quality.browser.spec.ts` (`FR-009`, `FR-011`, `FR-013`): imagen sin `alt`, elemento de 500 px de ancho y `lang="es"` son rechazados
+- [X] T035 [US3] Crear `tests/e2e/quality.spec.ts` (`FR-009`, `FR-011`, `FR-013`): aplica T033 a cada ruta del sitemap y a la 404
 
 ### Rendimiento
 
-- [ ] T036 [US3] Crear `lighthouserc.cjs`: URLs desde `lib/routes.json`, móvil, `numberOfRuns: 3`, `startServerCommand: npm run start`, `categories:performance` `error` con `minScore: 0.9` y `aggregationMethod: median`
-- [ ] T037 [US3] Crear `tests/fixtures/lighthouse/` y `tests/negative/lighthouse.lighthouse.spec.ts` (`FR-010`): `lhci assert` en una carpeta temporal falla con 0,89 y pasa con 0,90
-- [ ] T038 [US3] Agregar el job `lighthouse` a `.github/workflows/ci.yml` (build, `test:gate:lighthouse` y `npm run lighthouse`) e incluirlo en `gates`
+- [X] T036 [US3] Crear `lighthouserc.cjs`: URLs desde `lib/routes.json`, móvil, `numberOfRuns: 3`, `startServerCommand: npm run start`, `categories:performance` `error` con `minScore: 0.9` y `aggregationMethod: median`
+- [X] T037 [US3] Crear `tests/fixtures/lighthouse/` y `tests/negative/lighthouse.lighthouse.spec.ts` (`FR-010`): `lhci assert` en una carpeta temporal falla con 0,89 y pasa con 0,90
+- [X] T038 [US3] Agregar el job `lighthouse` a `.github/workflows/ci.yml` (build, `test:gate:lighthouse` y `npm run lighthouse`) e incluirlo en `gates`
 
 ### Secretos
 
-- [ ] T039 [P] [US3] Crear `tests/negative/gitleaks.secrets.spec.ts` (`FR-012`): en un repo temporal, un token falso generado en tiempo de ejecución es detectado; se omite sin el binario, pero en CI (`CI=true` en el job `secrets`) su ausencia es error
-- [ ] T040 [US3] Agregar el job `secrets` a `ci.yml` (`fetch-depth: 0`, gitleaks 8.30.1 con checksum verificado, commits `base..head`, `test:gate:secrets`) e incluirlo en `gates`
+- [X] T039 [P] [US3] Crear `tests/negative/gitleaks.secrets.spec.ts` (`FR-012`): en un repo temporal, un token falso generado en tiempo de ejecución es detectado; se omite sin el binario, pero en CI (`CI=true` en el job `secrets`) su ausencia es error
+- [X] T040 [US3] Agregar el job `secrets` a `ci.yml` (`fetch-depth: 0`, gitleaks 8.30.1 con checksum verificado, commits `base..head`, `test:gate:secrets`) e incluirlo en `gates`
 
 **Punto de control**: todos los jobs de `contracts/ci-gates.md` existen y están en `gates`.
 
 ## Fase 6: Cierre
 
-- [ ] T041 Crear `tests/repo/negative-coverage.spec.ts` (SC-001): falla si FR-003, 004, 005, 006, 007, 008, 009, 010, 011, 012, 013 o 015 no aparece en el título de una prueba de `tests/negative/` o `tests/repo/site-config.spec.ts`
-- [ ] T042 Crear `tests/repo/traceability.spec.ts` (SC-003): lee los FR de `specs/001-puertas-de-calidad/spec.md` y falla si alguno, salvo FR-014, no está en el título de una prueba
-- [ ] T043 [P] Crear `README.md` con los comandos locales y el enlace a `quickstart.md`
-- [ ] T044 Ejecutar `quickstart.md` completo en local y confirmar SC-002 y SC-004
+- [X] T041 Crear `tests/repo/negative-coverage.spec.ts` (SC-001): falla si FR-003, 004, 005, 006, 007, 008, 009, 010, 011, 012, 013 o 015 no aparece en el título de una prueba de `tests/negative/` o `tests/repo/site-config.spec.ts`
+- [X] T042 Crear `tests/repo/traceability.spec.ts` (SC-003): lee los FR de `specs/001-puertas-de-calidad/spec.md` y falla si alguno, salvo FR-014, no está en el título de una prueba
+- [X] T043 [P] Crear `README.md` con los comandos locales y el enlace a `quickstart.md`
+- [X] T044 Ejecutar `quickstart.md` completo en local y confirmar SC-002 y SC-004
 - [ ] T045 MANUAL: SC-005, abrir un PR de prueba con `lang="es"`, confirmar que GitHub impide el merge y cerrarlo sin mergear
 
 ## Dependencias y orden
