@@ -3,7 +3,10 @@ import { site } from '../lib/site.ts';
 import { ContactCta } from './ContactCta.tsx';
 import styles from './SiteHeader.module.css';
 
-const SECTIONS = [{ anchor: 'servicios', label: 'Servicios' }];
+const SECTIONS = [
+  { anchor: 'servicios', label: 'Servicios' },
+  { anchor: 'proyecto', label: 'Proyecto' },
+];
 
 export function SiteHeader() {
   return (

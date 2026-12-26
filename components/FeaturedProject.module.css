@@ -1,0 +1,44 @@
+.card {
+  padding: 1rem;
+  border: 1px solid #d5ddd9;
+  border-radius: 12px;
+}
+
+.card h3 {
+  margin: 0;
+}
+
+.status {
+  display: inline-block;
+  margin: 0.5rem 0;
+  padding: 0.125rem 0.75rem;
+  border-radius: 999px;
+  background: #e3f1ea;
+  color: #0b5d43;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.card dt {
+  font-weight: 700;
+}
+
+.card dd {
+  margin: 0 0 0.75rem;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links a {
+  display: inline-block;
+  padding-block: 0.625rem;
+  color: #0b5d43;
+  font-weight: 600;
+}

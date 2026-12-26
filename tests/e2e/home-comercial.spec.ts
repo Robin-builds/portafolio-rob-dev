@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { home } from '../../data/home.ts';
 import { jargon } from '../../data/jargon.ts';
+import { projects } from '../../data/projects.ts';
 import { site } from '../../lib/site.ts';
 import { jargonFound } from '../gates/jargon.ts';
 
@@ -43,5 +44,22 @@ test('002-RF-005 ambos contactos abren WhatsApp con el destino configurado', asy
   await page.goto('/');
   for (const id of ['contact-cta', 'contact-cta-cierre']) {
     await expect(page.getByTestId(id)).toHaveAttribute('href', site.contactHref);
+  }
+});
+
+test('002-RF-006 la home muestra un único proyecto completo con evidencia por plataforma', async ({ page }) => {
+  expect(projects).toHaveLength(1);
+  const [{ nombre, problema, solucion, resultado, evidence }] = projects;
+  await page.goto('/');
+  const section = page.locator('#proyecto');
+  for (const text of [nombre, 'En producción', problema, solucion, resultado]) {
+    await expect(section.getByText(text, { exact: true })).toBeVisible();
+  }
+  const links = section.getByRole('link');
+  await expect(links).toHaveCount(Object.keys(evidence).length);
+  for (const { url } of Object.values(evidence)) {
+    const link = section.locator(`a[href="${url}"]`);
+    await expect(link).toHaveAttribute('target', '_blank');
+    await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
   }
 });
