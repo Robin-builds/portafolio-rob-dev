@@ -2,33 +2,75 @@
   box-sizing: border-box;
 }
 
+html {
+  background: var(--color-fondo);
+  color-scheme: dark;
+}
+
 body {
   margin: 0;
-  background: #ffffff;
-  color: #111111;
-  font-family: system-ui, sans-serif;
+  color: var(--color-texto);
+  font-family: var(--fuente), system-ui, sans-serif;
+  font-size: var(--texto-cuerpo);
   line-height: 1.5;
+}
+
+/* Fondo fijo solo en CSS: da color a lo que se ve a través del cristal. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 10% 10%, var(--color-brillo-cian), transparent 60%),
+    radial-gradient(ellipse at 90% 90%, var(--color-brillo-naranja), transparent 60%);
 }
 
 main {
   max-width: 40rem;
   margin-inline: auto;
-  padding: 1.25rem 1rem 3rem;
+  padding: var(--espacio-5) var(--espacio-4) var(--espacio-6);
   overflow-wrap: anywhere;
 }
 
+a {
+  color: var(--color-enlace);
+}
+
 h1 {
-  margin: 0 0 0.5rem;
-  font-size: 1.75rem;
+  margin: 0 0 var(--espacio-2);
+  font-size: var(--texto-titular);
+  font-weight: var(--peso-titular);
   line-height: 1.2;
 }
 
 h2 {
-  margin: 2.5rem 0 1rem;
-  font-size: 1.35rem;
+  margin: var(--espacio-6) 0 var(--espacio-4);
+  font-size: var(--texto-subtitulo);
+  font-weight: var(--peso-subtitulo);
   line-height: 1.25;
+}
+
+h3 {
+  font-size: var(--texto-cuerpo);
+  font-weight: var(--peso-subtitulo);
 }
 
 section[id] {
   scroll-margin-top: 8rem;
+}
+
+@media (min-width: 768px) {
+  body,
+  h3 {
+    font-size: var(--texto-cuerpo-ancho);
+  }
+
+  h1 {
+    font-size: var(--texto-titular-ancho);
+  }
+
+  h2 {
+    font-size: var(--texto-subtitulo-ancho);
+  }
 }

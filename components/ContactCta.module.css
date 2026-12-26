@@ -3,17 +3,17 @@
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  padding: 0.5rem 1rem;
-  border-radius: 999px;
-  background: #0b5d43;
-  color: #ffffff;
-  font-size: 0.9rem;
-  font-weight: 600;
+  padding: var(--espacio-2) var(--espacio-4);
+  border-radius: var(--radio-pildora);
+  background: var(--color-cta);
+  color: var(--color-cta-texto);
+  font-size: var(--texto-etiqueta);
+  font-weight: var(--peso-etiqueta);
   text-align: center;
   text-decoration: none;
 }
 
 .cta:focus-visible {
-  outline: 3px solid #111111;
+  outline: 3px solid var(--color-foco);
   outline-offset: 2px;
 }

@@ -9,7 +9,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint .",
+    "lint": "eslint . && node scripts/check-colors.ts",
     "typecheck": "next typegen && tsc",
     "test": "npm run test:node && npm run test:e2e",
     "test:node": "playwright test -c playwright.node.config.ts --project=node",

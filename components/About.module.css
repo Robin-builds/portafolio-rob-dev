@@ -1,6 +1,6 @@
 .links {
   display: flex;
-  gap: 1.25rem;
+  gap: var(--espacio-5);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -8,6 +8,5 @@
 
 .links a {
   display: inline-block;
-  padding-block: 0.625rem;
-  color: #0b5d43;
+  padding-block: var(--espacio-3);
 }
