@@ -1,0 +1,20 @@
+.cta {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  max-width: 28rem;
+  margin-inline: auto;
+  padding: 0.875rem 1.25rem;
+  border-radius: 999px;
+  background: #0b5d43;
+  color: #ffffff;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.cta:focus-visible {
+  outline: 3px solid #111111;
+  outline-offset: 2px;
+}

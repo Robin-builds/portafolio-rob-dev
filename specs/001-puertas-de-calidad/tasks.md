@@ -15,15 +15,15 @@ necesitan una página que verificar.
 
 ## Fase 1: Preparación
 
-- [ ] T001 Crear `package.json` en la raíz (sin `create-next-app`; la carpeta no está vacía) con `"engines": {"node": "24.x"}` e instalar solo lo de la tabla de dependencias de `plan.md`: `next@16.5`, `react@19`, `react-dom@19`, y como dev `typescript@~6.0`, `@types/node`, `@types/react`, `@types/react-dom`, `eslint@9`, `eslint-config-next@16.5`, `@playwright/test`, `@axe-core/playwright`, `@lhci/cli`; versionar `package-lock.json`
-- [ ] T002 [P] Crear `tsconfig.json` estricto (`strict`, `noEmit`, `allowImportingTsExtensions`) que excluya `tests/fixtures/`, y crear y versionar `next-env.d.ts` para que `tsc` reconozca los CSS Modules antes del primer build
-- [ ] T003 [P] Crear `eslint.config.mjs` plano con `eslint-config-next/core-web-vitals` y `typescript`, ignorando `.next/`, `tests/fixtures/` y `next-env.d.ts`
-- [ ] T004 [P] Crear tres configuraciones: `playwright.config.ts` (`tests/e2e/**` y `tests/negative/*.browser.spec.ts`, viewport 360x740, `webServer` con `npm run start`), `playwright.node.config.ts` (`tests/repo/**` y `tests/negative/*.{node,lighthouse,secrets}.spec.ts`, sin `webServer`) y `playwright.smoke.config.ts` (solo `tests/smoke/**`, sin `webServer`)
-- [ ] T005 Agregar en `package.json` los scripts `dev`, `build`, `start`, `lint` (`eslint .`), `typecheck` (`tsc`), `test` (`test:node` y luego `test:e2e`), `test:e2e`, `test:node` (solo `repo` y `*.node.spec.ts`), `test:gate:lighthouse` (`*.lighthouse.spec.ts`), `test:gate:secrets` (`*.secrets.spec.ts`), `test:smoke` y `lighthouse` (`lhci autorun`)
+- [X] T001 Crear `package.json` en la raíz (sin `create-next-app`; la carpeta no está vacía) con `"engines": {"node": "24.x"}` e instalar solo lo de la tabla de dependencias de `plan.md`: `next@16.5`, `react@19`, `react-dom@19`, y como dev `typescript@~6.0`, `@types/node`, `@types/react`, `@types/react-dom`, `eslint@9`, `eslint-config-next@16.5`, `@playwright/test`, `@axe-core/playwright`, `@lhci/cli`; versionar `package-lock.json`
+- [X] T002 [P] Crear `tsconfig.json` estricto (`strict`, `noEmit`, `allowImportingTsExtensions`) que excluya `tests/fixtures/`, y crear y versionar `next-env.d.ts` para que `tsc` reconozca los CSS Modules antes del primer build
+- [X] T003 [P] Crear `eslint.config.mjs` plano con `eslint-config-next/core-web-vitals` y `typescript`, ignorando `.next/`, `tests/fixtures/` y `next-env.d.ts`
+- [X] T004 [P] Crear tres configuraciones: `playwright.config.ts` (`tests/e2e/**` y `tests/negative/*.browser.spec.ts`, viewport 360x740, `webServer` con `npm run start`), `playwright.node.config.ts` (`tests/repo/**` y `tests/negative/*.{node,lighthouse,secrets}.spec.ts`, sin `webServer`) y `playwright.smoke.config.ts` (solo `tests/smoke/**`, sin `webServer`)
+- [X] T005 Agregar en `package.json` los scripts `dev`, `build`, `start`, `lint` (`eslint .`), `typecheck` (`tsc`), `test` (`test:node` y luego `test:e2e`), `test:e2e`, `test:node` (solo `repo` y `*.node.spec.ts`), `test:gate:lighthouse` (`*.lighthouse.spec.ts`), `test:gate:secrets` (`*.secrets.spec.ts`), `test:smoke` y `lighthouse` (`lhci autorun`)
 
 ## Fase 2: Base común (bloquea todas las historias)
 
-- [ ] T006 Crear `lib/routes.json` con las rutas públicas (`["/"]`), fuente de `app/sitemap.ts` y de Lighthouse
+- [X] T006 Crear `lib/routes.json` con las rutas públicas (`["/"]`), fuente de `app/sitemap.ts` y de Lighthouse
 - [ ] T007 Crear `.github/workflows/ci.yml`: disparador `pull_request` hacia `main` sin filtros de ruta, Node 24, `npm ci`, job `static` (lint y typecheck) y job `gates` con `if: always()` y `needs` de todos los jobs, que falla si alguno no terminó en `success`
 
 **Punto de control**: `npm run lint` y `npm run typecheck` terminan en 0.
@@ -36,24 +36,24 @@ necesitan una página que verificar.
 
 ### Pruebas primero
 
-- [ ] T008 [P] [US2] Crear `tests/gates/cta.ts`: dada una `Page` y un `href` esperado, exige exactamente un enlace `[data-testid="contact-cta"]`, con texto accesible, visible sin hacer scroll, completo dentro de 360 px y con ese `href`
-- [ ] T009 [P] [US2] Crear `tests/negative/cta.browser.spec.ts` (`FR-004`, `FR-005`): con `page.setContent`, la comprobación de T008 falla sin CTA, con `href` distinto y con CTA fuera del viewport
-- [ ] T010 [P] [US2] Crear `tests/e2e/home.spec.ts` (`FR-002`): `/` responde 200 y el CTA apunta a `site.contactHref`
+- [X] T008 [P] [US2] Crear `tests/gates/cta.ts`: dada una `Page` y un `href` esperado, exige exactamente un enlace `[data-testid="contact-cta"]`, con texto accesible, visible sin hacer scroll, completo dentro de 360 px y con ese `href`
+- [X] T009 [P] [US2] Crear `tests/negative/cta.browser.spec.ts` (`FR-004`, `FR-005`): con `page.setContent`, la comprobación de T008 falla sin CTA, con `href` distinto y con CTA fuera del viewport
+- [X] T010 [P] [US2] Crear `tests/e2e/home.spec.ts` (`FR-002`): `/` responde 200 y el CTA apunta a `site.contactHref`
 
 ### Implementación
 
-- [ ] T011 [US2] Crear `lib/site.ts` según `data-model.md`: `brand` (texto no vacío, hoy `<MARCA>`), `whatsappNumber` (`^\+569\d{8}$`), `contactHref` derivado (`https://wa.me/` + número sin `+`, nunca escrito a mano), `contactLabel` (texto no vacío). El número es el que entregó Robinson: escribirlo solo aquí, nunca en specs ni pruebas; si no se conoce, pedirlo
-- [ ] T012 [P] [US2] Crear `components/ContactCta.tsx` y `components/ContactCta.module.css`: enlace con `data-testid="contact-cta"`, fijo al borde inferior, contraste AA
-- [ ] T013 [US2] Crear `app/layout.tsx` (`<html lang="es-CL">`, `metadata` con título, CTA para todas las rutas) y `app/globals.css`
-- [ ] T014 [P] [US2] Crear `app/page.tsx` mínima con un `h1` y una frase en español de Chile, sin contenido inventado
-- [ ] T015 [P] [US2] Crear `app/not-found.tsx` con enlace al inicio
-- [ ] T016 [P] [US2] Crear `app/sitemap.ts` a partir de `lib/routes.json`
+- [X] T011 [US2] Crear `lib/site.ts` según `data-model.md`: `brand` (texto no vacío, hoy `<MARCA>`), `whatsappNumber` (`^\+569\d{8}$`), `contactHref` derivado (`https://wa.me/` + número sin `+`, nunca escrito a mano), `contactLabel` (texto no vacío). El número es el que entregó Robinson: escribirlo solo aquí, nunca en specs ni pruebas; si no se conoce, pedirlo
+- [X] T012 [P] [US2] Crear `components/ContactCta.tsx` y `components/ContactCta.module.css`: enlace con `data-testid="contact-cta"`, fijo al borde inferior, contraste AA
+- [X] T013 [US2] Crear `app/layout.tsx` (`<html lang="es-CL">`, `metadata` con título, CTA para todas las rutas) y `app/globals.css`
+- [X] T014 [P] [US2] Crear `app/page.tsx` mínima con un `h1` y una frase en español de Chile, sin contenido inventado
+- [X] T015 [P] [US2] Crear `app/not-found.tsx` con enlace al inicio
+- [X] T016 [P] [US2] Crear `app/sitemap.ts` a partir de `lib/routes.json`
 
 ### Vista previa (FR-001, FR-005)
 
 - [ ] T017 [US2] MANUAL: en Vercel, importar `Robin-builds/portafolio-rob-dev` (preset Next.js), activar "Protection Bypass for Automation" y guardar el valor en GitHub como secreto `VERCEL_AUTOMATION_BYPASS_SECRET`
-- [ ] T018 [P] [US2] Crear `scripts/preview-url.ts`: consulta la API de Deployments de GitHub por el SHA de la cabeza del PR (entorno que empiece con `Preview`), espera el estado `success` hasta 10 minutos e imprime la URL; si no aparece, sale con código distinto de 0
-- [ ] T019 [US2] Crear `tests/smoke/preview.spec.ts` (`FR-001`, `FR-005`) que use la URL de `PREVIEW_URL`, envíe `x-vercel-protection-bypass` y aplique T008; se ejecuta solo con `npm run test:smoke`
+- [X] T018 [P] [US2] Crear `scripts/preview-url.ts`: consulta la API de Deployments de GitHub por el SHA de la cabeza del PR (entorno que empiece con `Preview`), espera el estado `success` hasta 10 minutos e imprime la URL; si no aparece, sale con código distinto de 0
+- [X] T019 [US2] Crear `tests/smoke/preview.spec.ts` (`FR-001`, `FR-005`) que use la URL de `PREVIEW_URL`, envíe `x-vercel-protection-bypass` y aplique T008; se ejecuta solo con `npm run test:smoke`
 - [ ] T020 [US2] Agregar a `.github/workflows/ci.yml` los jobs `e2e` (`npx playwright install --with-deps chromium`, build y `test:e2e`) y `preview-smoke` (permiso `deployments: read`, instalar Chromium, T018 y `test:smoke`), e incluirlos en `gates`
 
 **Punto de control**: el PR muestra una vista previa con el CTA y sus jobs en verde.
