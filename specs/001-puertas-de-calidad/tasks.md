@@ -51,7 +51,7 @@ necesitan una página que verificar.
 
 ### Vista previa (FR-001, FR-005)
 
-- [ ] T017 [US2] MANUAL: en Vercel, importar `Robin-builds/portafolio-rob-dev` (preset Next.js), activar "Protection Bypass for Automation" y guardar el valor en GitHub como secreto `VERCEL_AUTOMATION_BYPASS_SECRET`
+- [X] T017 [US2] MANUAL: en Vercel, importar `Robin-builds/portafolio-rob-dev` (preset Next.js), activar "Protection Bypass for Automation" y guardar el valor en GitHub como secreto `VERCEL_AUTOMATION_BYPASS_SECRET`
 - [X] T018 [P] [US2] Crear `scripts/preview-url.ts`: consulta la API de Deployments de GitHub por el SHA de la cabeza del PR (entorno que empiece con `Preview`), espera el estado `success` hasta 10 minutos e imprime la URL; si no aparece, sale con código distinto de 0
 - [X] T019 [US2] Crear `tests/smoke/preview.spec.ts` (`FR-001`, `FR-005`) que use la URL de `PREVIEW_URL`, envíe `x-vercel-protection-bypass` y aplique T008; se ejecuta solo con `npm run test:smoke`
 - [X] T020 [US2] Agregar a `.github/workflows/ci.yml` los jobs `e2e` (`npx playwright install --with-deps chromium`, build y `test:e2e`) y `preview-smoke` (permiso `deployments: read`, instalar Chromium, T018 y `test:smoke`), e incluirlos en `gates`
