@@ -12,7 +12,7 @@ const PLATFORM = { android: 'Ver en Google Play', web: 'Ver sitio web' };
 export function FeaturedProject() {
   const [{ nombre, status, problema, solucion, resultado, evidence }] = projects;
   return (
-    <section id="proyecto">
+    <section id="proyecto" data-card>
       <h2>Un proyecto que puedes probar</h2>
       <article className={styles.card}>
         <h3>{nombre}</h3>

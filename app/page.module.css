@@ -1,0 +1,33 @@
+/* Cuadrícula bento. El orden del DOM no cambia: bajo 768 px es una sola columna. */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--separacion);
+  max-width: 68rem;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .grid > [id='oferta'] {
+    grid-area: 1 / 1 / 2 / -1;
+  }
+
+  .grid > [id='servicios'] {
+    grid-area: 2 / 1 / 3 / -1;
+  }
+
+  .grid > [id='proyecto'] {
+    grid-area: 3 / 1 / 5 / 5;
+  }
+
+  .grid > [id='quien-soy'] {
+    grid-area: 3 / 5 / 4 / -1;
+  }
+
+  .grid > [id='contacto'] {
+    grid-area: 4 / 5 / 5 / -1;
+  }
+}

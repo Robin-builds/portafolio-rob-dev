@@ -4,7 +4,7 @@ import styles from './About.module.css';
 
 export function About() {
   return (
-    <section id="quien-soy">
+    <section id="quien-soy" data-card>
       <h2>Quién soy</h2>
       <p>{home.quienSoy.texto}</p>
       {home.cifras.length > 0 && (
