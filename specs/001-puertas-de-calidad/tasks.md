@@ -66,17 +66,17 @@ necesitan una página que verificar.
 
 ### Contacto
 
-- [ ] T021 [P] [US1] Crear `tests/negative/contact-literal.node.spec.ts` (`FR-003`): con la API de ESLint (`lintText` con ruta en `components/`) y con el escaneo de T023 sobre un CSS temporal; armar los literales en tiempo de ejecución; incluir el número con espacios, con guiones y sin `+`
-- [ ] T022 [US1] Agregar a `eslint.config.mjs` la regla `no-restricted-syntax` sobre `Literal`, `TemplateElement` y `JSXText` con el patrón de contacto (`wa.me`, `api.whatsapp.com`, `whatsapp:`, `tel:`, `mailto:` y el móvil chileno `\+?56[\s.-]*9(?:[\s.-]*\d){8}`, que cubre espacios, puntos, guiones y la falta del `+`) en `app/`, `components/`, `data/` y `lib/`, excepto `lib/site.ts`
-- [ ] T023 [US1] Crear `tests/gates/contact-scan.ts` y `tests/repo/contact-scan.spec.ts` (`FR-003`): mismo patrón sobre todos los archivos de texto de `app/`, `components/`, `data/`, `lib/` y `public/`, excepto `lib/site.ts`
-- [ ] T024 [P] [US1] Crear `tests/repo/site-config.spec.ts` (`FR-015`): `whatsappNumber` cumple `^\+569\d{8}$`, textos no vacíos y `contactHref` derivado; incluir el caso violador de un número sin el 9
-- [ ] T025 [US1] Crear `tests/e2e/routes.spec.ts` (`FR-004`): aplica T008 a cada ruta de `/sitemap.xml` y a una ruta inexistente (status 404), y falla si alguna `app/**/page.tsx` no figura en el sitemap
+- [X] T021 [P] [US1] Crear `tests/negative/contact-literal.node.spec.ts` (`FR-003`): con la API de ESLint (`lintText` con ruta en `components/`) y con el escaneo de T023 sobre un CSS temporal; armar los literales en tiempo de ejecución; incluir el número con espacios, con guiones y sin `+`
+- [X] T022 [US1] Agregar a `eslint.config.mjs` la regla `no-restricted-syntax` sobre `Literal`, `TemplateElement` y `JSXText` con el patrón de contacto (`wa.me`, `api.whatsapp.com`, `whatsapp:`, `tel:`, `mailto:` y el móvil chileno `\+?56[\s.-]*9(?:[\s.-]*\d){8}`, que cubre espacios, puntos, guiones y la falta del `+`) en `app/`, `components/`, `data/` y `lib/`, excepto `lib/site.ts`
+- [X] T023 [US1] Crear `tests/gates/contact-scan.ts` y `tests/repo/contact-scan.spec.ts` (`FR-003`): mismo patrón sobre todos los archivos de texto de `app/`, `components/`, `data/`, `lib/` y `public/`, excepto `lib/site.ts`
+- [X] T024 [P] [US1] Crear `tests/repo/site-config.spec.ts` (`FR-015`): `whatsappNumber` cumple `^\+569\d{8}$`, textos no vacíos y `contactHref` derivado; incluir el caso violador de un número sin el 9
+- [X] T025 [US1] Crear `tests/e2e/routes.spec.ts` (`FR-004`): aplica T008 a cada ruta de `/sitemap.xml` y a una ruta inexistente (status 404), y falla si alguna `app/**/page.tsx` no figura en el sitemap
 
 ### Evidencia y lenguaje de cliente
 
-- [ ] T026 [P] [US1] Crear `tests/fixtures/projects/` (con su `tsconfig.json`) y `tests/negative/projects.node.spec.ts` (`FR-006`, `FR-007`): `tsc` falla con cada campo obligatorio ausente y con `status` no permitido; `defineProjects` lanza error con cada texto vacío o solo con espacios
-- [ ] T027 [US1] Crear `lib/projects.ts` según `data-model.md`: `status` `produccion` | `beta` | `prototipo`; `evidence` `{ kind: 'demo' | 'repo' | 'screenshot', url }`; `problema`, `solucion`, `resultado` obligatorios; `detalleTecnico` opcional; `defineProjects()` rechaza textos obligatorios (incluida `url`) vacíos o solo con espacios
-- [ ] T028 [US1] Crear `data/projects.ts` con `defineProjects([])` e importarlo en `app/page.tsx` para que la validación corra en `npm run build`
+- [X] T026 [P] [US1] Crear `tests/fixtures/projects/` (con su `tsconfig.json`) y `tests/negative/projects.node.spec.ts` (`FR-006`, `FR-007`): `tsc` falla con cada campo obligatorio ausente y con `status` no permitido; `defineProjects` lanza error con cada texto vacío o solo con espacios
+- [X] T027 [US1] Crear `lib/projects.ts` según `data-model.md`: `status` `produccion` | `beta` | `prototipo`; `evidence` `{ kind: 'demo' | 'repo' | 'screenshot', url }`; `problema`, `solucion`, `resultado` obligatorios; `detalleTecnico` opcional; `defineProjects()` rechaza textos obligatorios (incluida `url`) vacíos o solo con espacios
+- [X] T028 [US1] Crear `data/projects.ts` con `defineProjects([])` e importarlo en `app/page.tsx` para que la validación corra en `npm run build`
 - [ ] T029 [US1] Agregar `test:node` al job `static` de `.github/workflows/ci.yml`
 
 ### Bloqueo del merge (FR-014)
