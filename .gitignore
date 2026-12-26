@@ -1,0 +1,8 @@
+node_modules/
+.next/
+.env*
+.vercel/
+.lighthouseci/
+test-results/
+playwright-report/
+.claude/settings.local.json
