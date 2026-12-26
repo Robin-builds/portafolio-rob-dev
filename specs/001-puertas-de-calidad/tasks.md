@@ -81,7 +81,7 @@ necesitan una página que verificar.
 
 ### Bloqueo del merge (FR-014)
 
-- [ ] T030 [US1] MANUAL: abrir el PR de `001-puertas-de-calidad` y, cuando exista el check `gates`, proteger `main`: exigir PR y `gates`, sin excepciones para el dueño
+- [X] T030 [US1] MANUAL: abrir el PR de `001-puertas-de-calidad` y, cuando exista el check `gates`, proteger `main`: exigir PR y `gates`, sin excepciones para el dueño
 
 **Punto de control (MVP)**: historias 1 y 2 completas; un cambio violador queda bloqueado.
 
@@ -119,7 +119,7 @@ o con otro idioma.
 - [X] T042 Crear `tests/repo/traceability.spec.ts` (SC-003): lee los FR de `specs/001-puertas-de-calidad/spec.md` y falla si alguno, salvo FR-014, no está en el título de una prueba
 - [X] T043 [P] Crear `README.md` con los comandos locales y el enlace a `quickstart.md`
 - [X] T044 Ejecutar `quickstart.md` completo en local y confirmar SC-002 y SC-004
-- [ ] T045 MANUAL: SC-005, abrir un PR de prueba con `lang="es"`, confirmar que GitHub impide el merge y cerrarlo sin mergear
+- [X] T045 MANUAL: SC-005, abrir un PR de prueba con `lang="es"`, confirmar que GitHub impide el merge y cerrarlo sin mergear
 
 ## Dependencias y orden
 
