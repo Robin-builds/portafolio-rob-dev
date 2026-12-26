@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { ContactCta } from '../components/ContactCta.tsx';
+import { home } from '../data/home.ts';
 import { site } from '../lib/site.ts';
 import './globals.css';
 
 export const metadata: Metadata = {
   title: site.brand,
-  description: 'Desarrollo de sitios y aplicaciones para pymes en Chile.',
+  description: home.descripcion,
 };
 
 export const viewport: Viewport = { width: 'device-width', initialScale: 1 };

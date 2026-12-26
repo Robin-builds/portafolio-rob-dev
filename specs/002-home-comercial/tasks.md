@@ -40,12 +40,12 @@ Cada título de `test(...)` empieza con su ID (`002-RF-004 ...`), escrito litera
 
 **Objetivo**: titular, para quién y servicios. **Prueba independiente**: abrir `/` a 360×640.
 
-- [ ] T011 [P] [US1] Crear `tests/gates/jargon.ts`: `jargonFound(page, terms)` revisa texto visible del `body`, `alt`, `aria-label`, `title` y meta `description`, por palabra completa (`(?<![\p{L}\p{N}])término(?![\p{L}\p{N}])`, banderas `iu`, término escapado)
-- [ ] T012 [P] [US1] Crear `tests/negative/jargon.browser.spec.ts`: `002-RF-003` una página con "Supabase" en texto y otra con "API" en un `alt` fallan; "apicultura" pasa
-- [ ] T013 [US1] Crear `tests/e2e/home-comercial.spec.ts`: `002-RF-001` a 360×640, sin scroll, `h1`, `audiencia` y `contact-cta` completos dentro del viewport y sin superponerse; `002-RF-002` en `#servicios` se ven todos los de `data/home.ts`; `002-RF-003` `jargonFound` devuelve lista vacía en `/`
-- [ ] T014 [P] [US1] Crear `components/Services.tsx` y `components/Services.module.css`: sección `id="servicios"` con `h2` y, por servicio, nombre y problema
-- [ ] T015 [US1] Reescribir `app/page.tsx`: `h1` = `titular`, párrafo `audiencia` y `<Services />`; quitar el `h1` con la marca y `data-projects`. En `app/layout.tsx`, `title` = marca y `description` = `descripcion`
-- [ ] T016 [US1] Ajustar `app/globals.css`: `section[id] { scroll-margin-top }` mayor que el alto del encabezado y menor `padding-bottom` en `main`
+- [X] T011 [P] [US1] Crear `tests/gates/jargon.ts`: `jargonFound(page, terms)` revisa texto visible del `body`, `alt`, `aria-label`, `title` y meta `description`, por palabra completa (`(?<![\p{L}\p{N}])término(?![\p{L}\p{N}])`, banderas `iu`, término escapado)
+- [X] T012 [P] [US1] Crear `tests/negative/jargon.browser.spec.ts`: `002-RF-003` una página con "Supabase" en texto y otra con "API" en un `alt` fallan; "apicultura" pasa
+- [X] T013 [US1] Crear `tests/e2e/home-comercial.spec.ts`: `002-RF-001` a 360×640, sin scroll, `h1`, `audiencia` y `contact-cta` completos dentro del viewport y sin superponerse; `002-RF-002` en `#servicios` se ven todos los de `data/home.ts`; `002-RF-003` `jargonFound` devuelve lista vacía en `/`
+- [X] T014 [P] [US1] Crear `components/Services.tsx` y `components/Services.module.css`: sección `id="servicios"` con `h2` y, por servicio, nombre y problema
+- [X] T015 [US1] Reescribir `app/page.tsx`: `h1` = `titular`, párrafo `audiencia` y `<Services />`; quitar el `h1` con la marca y `data-projects`. En `app/layout.tsx`, `title` = marca y `description` = `descripcion`
+- [X] T016 [US1] Ajustar `app/globals.css`: `section[id] { scroll-margin-top }` mayor que el alto del encabezado y menor `padding-bottom` en `main`
 
 **Punto de control**: la oferta se lee completa en el celular.
 
