@@ -21,7 +21,12 @@ if (process.argv[1]?.endsWith('check-links.ts')) {
   const args = process.argv.slice(2);
   const urls = args.length
     ? args
-    : projects.flatMap(({ evidence }) => Object.values(evidence).map(({ url }) => url));
+    : // Las capturas son archivos propios; su existencia se comprueba al compilar.
+      projects.flatMap(({ evidence }) =>
+        Object.values(evidence)
+          .filter(({ kind }) => kind !== 'screenshot')
+          .map(({ url }) => url),
+      );
   const broken = await brokenLinks(urls);
   for (const { url, status } of broken) console.log(`::warning::Evidencia sin respuesta: ${url} (${status})`);
   console.log(`${urls.length} enlaces revisados, ${broken.length} con problemas.`);

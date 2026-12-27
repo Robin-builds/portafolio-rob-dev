@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { spawnSync } from 'node:child_process';
-import { defineProjects, type Project } from '../../lib/projects.ts';
+import { defineProjects, STATUS_LABELS, type Project } from '../../lib/projects.ts';
 
 const valid: Project = {
   nombre: 'n',
@@ -54,4 +54,28 @@ test('002-RF-008 una cifra en un texto del proyecto detiene la compilación', ()
   for (const field of ['nombre', 'problema', 'solucion', 'resultado'] as const) {
     expect(() => defineProjects([{ ...valid, [field]: 'Con 10 clientes' }])).toThrow(field);
   }
+});
+
+const screenshot = (url: `/${string}`, alt: string): Project => ({
+  ...valid,
+  evidence: { android: { kind: 'screenshot', url, alt } },
+});
+const PUBLIC = 'tests/fixtures/public';
+
+test('004-CA-003 004-RF-006 una captura exige archivo y texto alternativo', () => {
+  expect(() => defineProjects([screenshot('/capturas/ejemplo.png', 'Pantalla')], PUBLIC)).not.toThrow();
+  expect(() => defineProjects([screenshot('/capturas/no-existe.png', 'Pantalla')], PUBLIC)).toThrow('captura');
+  for (const alt of ['', '  ']) {
+    expect(() => defineProjects([screenshot('/capturas/ejemplo.png', alt)], PUBLIC)).toThrow('alt');
+  }
+  expect(compileFixtures()).toContain('screenshot-without-alt.ts');
+});
+
+test('004-CA-003 004-RF-007 la lista no puede estar vacía ni repetir nombres', () => {
+  expect(() => defineProjects([])).toThrow('vacía');
+  expect(() => defineProjects([valid, { ...valid }])).toThrow('repetido');
+});
+
+test('004-RF-007 un prototipo se muestra como Prototipo', () => {
+  expect(STATUS_LABELS.prototipo).toBe('Prototipo');
 });

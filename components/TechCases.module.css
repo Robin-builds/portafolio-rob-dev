@@ -1,0 +1,51 @@
+.list,
+.tools {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list {
+  display: grid;
+  gap: var(--espacio-4);
+}
+
+.case {
+  height: 100%;
+  padding: var(--espacio-4);
+  border-radius: var(--radio-casilla);
+  background: var(--color-casilla);
+}
+
+.case h3 {
+  margin: 0 0 var(--espacio-3);
+}
+
+.case dt {
+  color: var(--color-texto-suave);
+  font-size: var(--texto-etiqueta);
+  font-weight: var(--peso-etiqueta);
+}
+
+.case dd {
+  margin: 0 0 var(--espacio-3);
+}
+
+.source {
+  margin: 0;
+  font-size: var(--texto-etiqueta);
+  font-weight: var(--peso-etiqueta);
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-2);
+}
+
+.tools li {
+  padding: var(--espacio-1) var(--espacio-3);
+  border-radius: var(--radio-pildora);
+  background: var(--color-casilla);
+  font-size: var(--texto-etiqueta);
+}

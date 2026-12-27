@@ -1,16 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
-import { readFileSync } from 'node:fs';
 import { tokens } from '../../lib/tokens.ts';
 import { hasHorizontalScroll, seriousViolations } from '../gates/page-quality.ts';
-import { linkTargets, visibleText } from '../gates/visible-text.ts';
-
-const fixture = (name: string) => readFileSync(`tests/fixtures/${name}`, 'utf8').replace(/\r\n/g, '\n').trimEnd();
-
-test('003-CA-008 003-RF-013 el texto visible y los enlaces son los de antes del rediseño', async ({ page }) => {
-  await page.goto('/');
-  expect(await visibleText(page)).toBe(fixture('home-text.txt'));
-  expect(await linkTargets(page)).toBe(fixture('home-links.txt'));
-});
 
 const rgb = (hex: string) => `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ')})`;
 
@@ -31,10 +21,12 @@ test('003-CA-002 003-RF-002 las fuentes salen del propio sitio y no ocultan el t
 });
 
 test('003-RF-003 la escala tipográfica tiene cuatro niveles y el cuerpo mide al menos 16 px', async ({ page }) => {
-  await page.goto('/');
   const size = (selector: string) =>
     page.locator(selector).first().evaluate((element) => parseFloat(getComputedStyle(element).fontSize));
-  const [titular, subtitulo, cuerpo, etiqueta] = await Promise.all(['h1', 'h2', 'main p', '#proyecto dt'].map(size));
+  await page.goto('/');
+  const [titular, subtitulo, cuerpo] = await Promise.all(['h1', 'h2', 'main p'].map(size));
+  await page.goto('/proyectos');
+  const etiqueta = await size('#proyectos dt');
   expect(titular).toBeGreaterThan(subtitulo);
   expect(subtitulo).toBeGreaterThan(cuerpo);
   expect(cuerpo).toBeGreaterThanOrEqual(16);
@@ -55,7 +47,7 @@ const cards = (page: Page) =>
       return { id: element.id, x, y, width, height, radius: getComputedStyle(element).borderRadius };
     }),
   );
-const ORDEN = ['oferta', 'servicios', 'proyecto', 'quien-soy', 'contacto'];
+const ORDEN = ['oferta', 'paginas', 'quien-soy', 'contacto'];
 
 test('003-CA-004 003-RF-004 desde 768 px las secciones forman una cuadrícula', async ({ page }) => {
   for (const width of [768, 1280]) {
@@ -64,9 +56,9 @@ test('003-CA-004 003-RF-004 desde 768 px las secciones forman una cuadrícula', 
     const boxes = await cards(page);
     expect(boxes.map(({ id }) => id)).toEqual(ORDEN);
     expect(new Set(boxes.map((box) => Math.round(box.width))).size).toBeGreaterThan(1);
-    const [, , proyecto, quienSoy] = boxes;
-    expect(proyecto.width).toBeGreaterThan(quienSoy.width);
-    expect(proyecto.height).toBeGreaterThan(quienSoy.height);
+    const [, paginas, quienSoy, contacto] = boxes;
+    expect(paginas.width).toBeGreaterThan(quienSoy.width);
+    expect(quienSoy.width).toBeGreaterThan(contacto.width);
     expect(new Set(boxes.map(({ radius }) => radius)).size).toBe(1);
     await expect(page.locator('main')).toHaveCSS('gap', tokens.separacion);
     expect(await hasHorizontalScroll(page)).toBe(false);
@@ -97,7 +89,7 @@ const surfaces = (page: Page) =>
   );
 const expectSolid = async (page: Page) => {
   const found = await surfaces(page);
-  expect(found).toHaveLength(6);
+  expect(found).toHaveLength(5);
   for (const { alpha } of found) expect(alpha).toBe(1);
   return found;
 };
@@ -105,7 +97,7 @@ const expectSolid = async (page: Page) => {
 test('003-RF-006 tarjetas y encabezado son de cristal', async ({ page }) => {
   await page.goto('/');
   const found = await surfaces(page);
-  expect(found).toHaveLength(6);
+  expect(found).toHaveLength(5);
   for (const { alpha, blur, border } of found) {
     expect(blur).not.toBe('none');
     expect(alpha).toBeLessThan(1);
@@ -180,7 +172,7 @@ test('003-RF-011 transiciones y entradas duran 300 ms o menos', async ({ page })
       ),
     };
   });
-  expect(entering).toHaveLength(4);
+  expect(entering).toHaveLength(3);
   expect(entering).not.toContain('none');
   for (const longest of [transition, animation]) {
     expect(longest).toBeGreaterThan(0);

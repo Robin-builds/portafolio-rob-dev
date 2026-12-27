@@ -6,6 +6,7 @@ import { site } from '../../lib/site.ts';
 import { unsourcedFigures } from '../gates/figures.ts';
 import { jargonFound } from '../gates/jargon.ts';
 import { brokenInternalLinks } from '../gates/links.ts';
+import { sitemapRoutes } from '../gates/routes.ts';
 
 test('002-RF-001 a 360x640 se ven titular, para quién y contacto sin hacer scroll', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 640 });
@@ -21,7 +22,7 @@ test('002-RF-001 a 360x640 se ven titular, para quién y contacto sin hacer scro
 });
 
 test('002-RF-002 la sección de servicios muestra cada servicio y su problema', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/servicios');
   const section = page.locator('#servicios');
   for (const { nombre, problema } of home.servicios) {
     await expect(section.getByText(nombre)).toBeVisible();
@@ -29,9 +30,11 @@ test('002-RF-002 la sección de servicios muestra cada servicio y su problema', 
   }
 });
 
-test('002-RF-003 la home no usa jerga técnica', async ({ page }) => {
-  await page.goto('/');
-  expect(await jargonFound(page, jargon)).toEqual([]);
+test('002-RF-003 004-RF-014 004-CA-005 la capa de cliente no usa jerga técnica', async ({ page }) => {
+  for (const route of ['/', '/servicios', '/proyectos']) {
+    await page.goto(route);
+    expect(await jargonFound(page, jargon), route).toEqual([]);
+  }
 });
 
 test('002-RF-004 hay contacto arriba y al cierre, y el de arriba acompaña al hacer scroll', async ({ page }) => {
@@ -49,20 +52,17 @@ test('002-RF-005 ambos contactos abren WhatsApp con el destino configurado', asy
   }
 });
 
-test('002-RF-006 la home muestra un único proyecto completo con evidencia por plataforma', async ({ page }) => {
-  expect(projects).toHaveLength(1);
-  const [{ nombre, problema, solucion, resultado, evidence }] = projects;
-  await page.goto('/');
-  const section = page.locator('#proyecto');
-  for (const text of [nombre, 'En producción', problema, solucion, resultado]) {
-    await expect(section.getByText(text, { exact: true })).toBeVisible();
-  }
-  const links = section.getByRole('link');
-  await expect(links).toHaveCount(Object.keys(evidence).length);
-  for (const { url } of Object.values(evidence)) {
-    const link = section.locator(`a[href="${url}"]`);
-    await expect(link).toHaveAttribute('target', '_blank');
-    await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+test('002-RF-006 cada proyecto enlaza su evidencia por plataforma en otra pestaña', async ({ page }) => {
+  await page.goto('/proyectos');
+  for (const { nombre, evidence } of projects) {
+    const article = page.locator('#proyectos article', { has: page.getByRole('heading', { name: nombre }) });
+    const links = Object.values(evidence).filter(({ kind }) => kind !== 'screenshot');
+    await expect(article.getByRole('link')).toHaveCount(links.length);
+    for (const { url } of links) {
+      const link = article.locator(`a[href="${url}"]`);
+      await expect(link).toHaveAttribute('target', '_blank');
+      await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    }
   }
 });
 
@@ -96,8 +96,10 @@ test('002-RF-013 la home define título, descripción y vista previa con imagen'
 });
 
 test('002-RF-011 los enlaces internos llevan a algún lado y la navegación tiene nombre', async ({ page, request }) => {
-  await page.goto('/');
-  expect(await brokenInternalLinks(page, request)).toEqual([]);
+  for (const route of await sitemapRoutes(request)) {
+    await page.goto(route);
+    expect(await brokenInternalLinks(page, request), route).toEqual([]);
+  }
 });
 
 test('002-RF-008 la home no muestra cifras sin fuente', async ({ page }) => {

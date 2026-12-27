@@ -10,7 +10,7 @@ import './globals.css';
 const manrope = Manrope({ subsets: ['latin'], display: 'swap', variable: '--fuente' });
 
 export const metadata: Metadata = {
-  title: site.brand,
+  title: { default: site.brand, template: `%s · ${site.brand}` },
   description: home.descripcion,
   openGraph: {
     title: `${site.brand}: ${home.titular}`,

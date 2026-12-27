@@ -4,7 +4,7 @@ import styles from './Services.module.css';
 export function Services() {
   return (
     <section id="servicios" data-card>
-      <h2>Qué puedo hacer por tu negocio</h2>
+      <h2>Según lo que necesites</h2>
       <ul className={styles.list}>
         {home.servicios.map(({ nombre, problema }) => (
           <li key={nombre} className={styles.item}>

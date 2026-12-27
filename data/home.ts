@@ -1,8 +1,8 @@
 import { defineHome } from '../lib/home.ts';
 
 export const home = defineHome({
-  titular: 'Apps y sistemas a medida para ordenar tu pyme',
-  audiencia: 'Para pymes chilenas con bodega, inventario o reparto.',
+  titular: 'Apps, webs y sistemas a medida para tu negocio',
+  audiencia: 'Para pymes chilenas que quieren ordenar cómo trabajan.',
   descripcion: 'Apps Android, paneles web y sitios para pymes chilenas. Cotiza por WhatsApp.',
   servicios: [
     {

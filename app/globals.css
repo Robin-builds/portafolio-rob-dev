@@ -27,6 +27,9 @@ body::before {
 }
 
 main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--separacion);
   max-width: 40rem;
   margin-inline: auto;
   padding: var(--espacio-5) var(--espacio-4) var(--espacio-6);
@@ -140,8 +143,8 @@ section[id] {
     border-color: var(--color-acento);
   }
 
-  /* La oferta no entra animada y nada usa opacidad: retrasaría el LCP. */
-  [data-card]:not([id='oferta']) {
+  /* La primera tarjeta no entra animada y nada usa opacidad: retrasaría el LCP. */
+  [data-card]:not(:first-child) {
     animation: entrada var(--duracion) ease-out;
   }
 
