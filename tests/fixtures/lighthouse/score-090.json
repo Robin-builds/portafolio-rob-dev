@@ -2,6 +2,8 @@
   "lighthouseVersion": "12.0.0",
   "requestedUrl": "http://localhost:3100/",
   "finalUrl": "http://localhost:3100/",
-  "audits": {},
+  "audits": {
+    "cumulative-layout-shift": { "id": "cumulative-layout-shift", "title": "CLS", "score": 1, "scoreDisplayMode": "numeric", "numericValue": 0 }
+  },
   "categories": { "performance": { "id": "performance", "title": "Performance", "score": 0.9, "auditRefs": [] } }
 }

@@ -25,3 +25,9 @@ test('FR-010 un puntaje de 0,89 bloquea', () => {
 test('FR-010 un puntaje igual al umbral pasa', () => {
   expect(assertReport('score-090.json').status).toBe(0);
 });
+
+test('003-CA-006 un CLS de 0,11 bloquea', () => {
+  const run = assertReport('cls-011.json');
+  expect(run.status).not.toBe(0);
+  expect(run.stdout + run.stderr).toContain('cumulative-layout-shift');
+});
