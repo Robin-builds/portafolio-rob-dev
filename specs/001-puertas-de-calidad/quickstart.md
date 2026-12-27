@@ -2,7 +2,8 @@
 
 ## Requisitos previos (Robinson)
 
-1. Repo público en GitHub y un commit inicial en `main` con la constitución y las specs.
+1. Hecho: repo público <https://github.com/Robin-builds/portafolio-rob-dev>, con la constitución y las
+   specs en `main`.
 2. Proyecto en Vercel conectado al repo (ver el riesgo sobre el plan en [plan.md](plan.md)).
 3. Protection Bypass for Automation activado en Vercel y su valor guardado en GitHub como
    `VERCEL_AUTOMATION_BYPASS_SECRET`.

@@ -19,11 +19,12 @@ Secreto requerido: `VERCEL_AUTOMATION_BYPASS_SECRET`.
 ## Casos negativos
 
 Cada caso corre en el job que tiene su herramienta: navegador en `e2e`, gitleaks en `secrets`,
-Lighthouse CI en `lighthouse` y el resto en `static`.
+Lighthouse CI en `lighthouse` y el resto en `static`. El sufijo del archivo decide dónde corre:
+`.browser`, `.node`, `.lighthouse` o `.secrets`.
 
 | Requisito | Caso violador |
 |-----------|---------------|
-| FR-003 | literal de contacto en un componente y en un CSS |
+| FR-003 | literal de contacto en un componente y en un CSS, también con espacios, guiones o sin `+` |
 | FR-004 | página sin CTA y página con `href` distinto |
 | FR-005 | smoke contra una página de prueba con CTA incorrecto |
 | FR-006 | proyecto sin un campo (`tsc`) y con un campo vacío (validación) |

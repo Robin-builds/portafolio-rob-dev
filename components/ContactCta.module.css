@@ -1,0 +1,14 @@
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: var(--espacio-2) var(--espacio-4);
+  border-radius: var(--radio-pildora);
+  background: var(--color-cta);
+  color: var(--color-cta-texto);
+  font-size: var(--texto-etiqueta);
+  font-weight: var(--peso-etiqueta);
+  text-align: center;
+  text-decoration: none;
+}

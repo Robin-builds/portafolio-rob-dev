@@ -1,0 +1,32 @@
+.list {
+  display: grid;
+  gap: var(--espacio-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 44px;
+  padding: var(--espacio-4);
+  border-radius: var(--radio-casilla);
+  background: var(--color-casilla);
+  text-decoration: none;
+}
+
+.name {
+  font-weight: var(--peso-subtitulo);
+}
+
+.summary {
+  color: var(--color-texto);
+}
+
+@media (min-width: 768px) {
+  .list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

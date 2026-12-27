@@ -1,0 +1,58 @@
+.list,
+.proofs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list {
+  display: grid;
+  gap: var(--espacio-4);
+}
+
+.project {
+  padding: var(--espacio-4);
+  border-radius: var(--radio-casilla);
+  background: var(--color-casilla);
+}
+
+.project h3 {
+  margin: 0;
+}
+
+.status {
+  margin: var(--espacio-2) 0;
+  color: var(--color-texto);
+  font-size: var(--texto-etiqueta);
+  font-weight: var(--peso-etiqueta);
+}
+
+.project dt {
+  color: var(--color-texto-suave);
+  font-size: var(--texto-etiqueta);
+  font-weight: var(--peso-etiqueta);
+}
+
+.project dd {
+  margin: 0 0 var(--espacio-3);
+}
+
+.proofs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--espacio-3) var(--espacio-5);
+}
+
+.proofs a {
+  display: inline-block;
+  padding-block: var(--espacio-3);
+  font-weight: var(--peso-etiqueta);
+}
+
+.shot {
+  width: 100%;
+  max-width: 16rem;
+  height: auto;
+  border-radius: var(--radio-casilla);
+}
