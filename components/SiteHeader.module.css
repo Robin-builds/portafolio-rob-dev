@@ -12,7 +12,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--espacio-2);
-  max-width: 68rem;
+  max-width: 66rem;
   margin-inline: auto;
 }
 
@@ -24,7 +24,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0 var(--espacio-5);
-  max-width: 68rem;
+  max-width: 66rem;
   margin-inline: auto;
 }
 
