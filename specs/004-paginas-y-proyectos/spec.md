@@ -108,8 +108,8 @@ Como visitante, quiero una portada corta que me diga qué hace Robinson y me lle
 
 **Cómo lo construyo (historia 3)**
 
-- **004-RF-008**: `/como-lo-construyo` DEBE mostrar al menos un caso en cada área: app Android, base
-  de datos, panel web, sitio y pagos.
+- **004-RF-008**: `/como-lo-construyo` DEBE mostrar al menos un caso en cada una de estas cuatro
+  áreas: app Android, base de datos, panel web y sitio con pagos.
 - **004-RF-009**: Cada caso DEBE declarar problema (≤ 140 caracteres), solución (≤ 200) y el proyecto
   de origen, que DEBE existir en la lista de proyectos y muestra su estado.
 - **004-RF-010**: La página DEBE listar las herramientas de una lista cerrada definida en el
